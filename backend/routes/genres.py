@@ -2,7 +2,7 @@ from fastapi import APIRouter, HTTPException
 from typing import List
 
 from models import Genre, Track
-from server import db
+from database import db
 
 router = APIRouter(prefix="/genres", tags=["genres"])
 

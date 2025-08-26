@@ -2,7 +2,7 @@ from fastapi import APIRouter, HTTPException
 from typing import List
 
 from models import Playlist, PlaylistCreate, Track
-from server import db
+from database import db
 
 router = APIRouter(prefix="/playlists", tags=["playlists"])
 

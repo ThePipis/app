@@ -4,7 +4,7 @@ import asyncio
 import random
 
 from models import AIGenerator, GenerationRequest, GenerationResponse, Track, TrackCreate
-from server import db
+from database import db
 
 router = APIRouter(prefix="/generate", tags=["generate"])
 
