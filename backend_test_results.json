@@ -1,0 +1,94 @@
+{
+  "total": 12,
+  "passed": 0,
+  "failed": 12,
+  "success_rate": 0.0,
+  "failed_tests": [
+    "GET /api/ - Basic API Status",
+    "GET /api/tracks - Get all tracks",
+    "GET /api/tracks/featured - Get featured tracks",
+    "GET /api/tracks/recent - Get recent tracks",
+    "GET /api/tracks/search/?q=AI - Search tracks",
+    "GET /api/genres - Get all genres",
+    "GET /api/playlists - Get user playlists",
+    "POST /api/playlists - Create new playlist",
+    "GET /api/generate/generators - Get AI generators",
+    "GET /api/tracks/invalid-id - Invalid track ID handling",
+    "GET /api/tracks/search/?q= - Empty search query validation",
+    "POST /api/playlists - Invalid playlist data validation"
+  ],
+  "all_results": [
+    {
+      "test": "GET /api/ - Basic API Status",
+      "success": false,
+      "details": "Status: 500, Response: {'error': \"502, message='Attempt to decode JSON with unexpected mimetype: ', url='https://ai-spotify-19.preview.emergentagent.com/api/'\"}",
+      "timestamp": "2025-08-26T12:07:49.982165"
+    },
+    {
+      "test": "GET /api/tracks - Get all tracks",
+      "success": false,
+      "details": "Status: 500, Response: {'error': \"502, message='Attempt to decode JSON with unexpected mimetype: ', url='https://ai-spotify-19.preview.emergentagent.com/api/tracks'\"}",
+      "timestamp": "2025-08-26T12:07:49.989131"
+    },
+    {
+      "test": "GET /api/tracks/featured - Get featured tracks",
+      "success": false,
+      "details": "Status: 500, Response: {'error': \"502, message='Attempt to decode JSON with unexpected mimetype: ', url='https://ai-spotify-19.preview.emergentagent.com/api/tracks/featured'\"}",
+      "timestamp": "2025-08-26T12:07:49.996100"
+    },
+    {
+      "test": "GET /api/tracks/recent - Get recent tracks",
+      "success": false,
+      "details": "Status: 500, Response: {'error': \"502, message='Attempt to decode JSON with unexpected mimetype: ', url='https://ai-spotify-19.preview.emergentagent.com/api/tracks/recent'\"}",
+      "timestamp": "2025-08-26T12:07:50.004471"
+    },
+    {
+      "test": "GET /api/tracks/search/?q=AI - Search tracks",
+      "success": false,
+      "details": "Status: 500, Response: {'error': \"502, message='Attempt to decode JSON with unexpected mimetype: ', url='https://ai-spotify-19.preview.emergentagent.com/api/tracks/search/?q=AI'\"}",
+      "timestamp": "2025-08-26T12:07:50.009693"
+    },
+    {
+      "test": "GET /api/genres - Get all genres",
+      "success": false,
+      "details": "Status: 500, Response: {'error': \"502, message='Attempt to decode JSON with unexpected mimetype: ', url='https://ai-spotify-19.preview.emergentagent.com/api/genres'\"}",
+      "timestamp": "2025-08-26T12:07:50.015558"
+    },
+    {
+      "test": "GET /api/playlists - Get user playlists",
+      "success": false,
+      "details": "Status: 500, Response: {'error': \"502, message='Attempt to decode JSON with unexpected mimetype: ', url='https://ai-spotify-19.preview.emergentagent.com/api/playlists'\"}",
+      "timestamp": "2025-08-26T12:07:50.020785"
+    },
+    {
+      "test": "POST /api/playlists - Create new playlist",
+      "success": false,
+      "details": "Status: 500, Response: {'error': \"502, message='Attempt to decode JSON with unexpected mimetype: ', url='https://ai-spotify-19.preview.emergentagent.com/api/playlists'\"}",
+      "timestamp": "2025-08-26T12:07:50.027037"
+    },
+    {
+      "test": "GET /api/generate/generators - Get AI generators",
+      "success": false,
+      "details": "Status: 500, Response: {'error': \"502, message='Attempt to decode JSON with unexpected mimetype: ', url='https://ai-spotify-19.preview.emergentagent.com/api/generate/generators'\"}",
+      "timestamp": "2025-08-26T12:07:50.031855"
+    },
+    {
+      "test": "GET /api/tracks/invalid-id - Invalid track ID handling",
+      "success": false,
+      "details": "Expected 404, got 500",
+      "timestamp": "2025-08-26T12:07:50.037306"
+    },
+    {
+      "test": "GET /api/tracks/search/?q= - Empty search query validation",
+      "success": false,
+      "details": "Expected validation error, got 500",
+      "timestamp": "2025-08-26T12:07:50.042510"
+    },
+    {
+      "test": "POST /api/playlists - Invalid playlist data validation",
+      "success": false,
+      "details": "Expected validation error, got 500",
+      "timestamp": "2025-08-26T12:07:50.047092"
+    }
+  ]
+}
