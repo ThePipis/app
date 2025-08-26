@@ -103,7 +103,11 @@ const MusicPlayer = ({ currentTrack, isPlaying, onPlayPause, onNext, onPrevious 
             size="sm"
             className="text-gray-400 hover:text-white"
           >
-            <Heart className={`h-4 w-4 ${currentTrack.isLiked ? 'fill-green-500 text-green-500' : ''}`} />
+            <Heart className={`h-4 w-4 ${
+              currentTrack.likedBy && currentTrack.likedBy.includes('default-user') 
+                ? 'fill-green-500 text-green-500' 
+                : ''
+            }`} />
           </Button>
         </div>
 
