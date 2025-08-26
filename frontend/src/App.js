@@ -7,8 +7,7 @@ import MusicPlayer from "./components/Music/MusicPlayer";
 import HomeSection from "./components/Sections/HomeSection";
 import GenerateSection from "./components/Sections/GenerateSection";
 import UploadSection from "./components/Sections/UploadSection";
-import { Toaster } from "./components/ui/sonner";
-import { toast } from "./components/ui/sonner";
+import { Toaster, toast } from "sonner";
 import { tracksAPI } from "./services/api";
 
 const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
