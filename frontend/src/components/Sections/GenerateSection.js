@@ -145,7 +145,7 @@ const GenerateSection = () => {
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent className="bg-gray-800 border-gray-600">
-                  {mockAIGenerators.map((generator) => (
+                  {generators?.map((generator) => (
                     <SelectItem key={generator.id} value={generator.id} className="text-white">
                       {generator.name}
                     </SelectItem>
