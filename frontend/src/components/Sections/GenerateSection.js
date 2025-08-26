@@ -5,8 +5,11 @@ import { Input } from '../ui/input';
 import { Textarea } from '../ui/textarea';
 import { Card, CardContent, CardHeader, CardTitle } from '../ui/card';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '../ui/select';
-import { mockAIGenerators } from '../../data/mockData';
-import { useToast } from '../../hooks/use-toast';
+import { toast } from '../ui/sonner';
+import { useAIGenerators } from '../../hooks/useAPI';
+import { generateAPI, tracksAPI } from '../../services/api';
+import { LoadingSpinner } from '../UI/Loading';
+import { ErrorMessage } from '../UI/ErrorDisplay';
 
 const GenerateSection = () => {
   const [selectedGenerator, setSelectedGenerator] = useState('1');
