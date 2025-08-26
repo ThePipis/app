@@ -50,7 +50,7 @@ const TrackCard = ({ track, onPlay, onToggleLike, isPlaying = false }) => {
               >
                 <Heart
                   className={`h-4 w-4 ${
-                    track.isLiked
+                    track.likedBy && track.likedBy.includes('default-user')
                       ? 'fill-green-500 text-green-500'
                       : 'text-gray-400 hover:text-white'
                   }`}
