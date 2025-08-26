@@ -5,7 +5,7 @@ import { Input } from '../ui/input';
 import { Textarea } from '../ui/textarea';
 import { Card, CardContent, CardHeader, CardTitle } from '../ui/card';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '../ui/select';
-import { toast } from '../ui/sonner';
+import { toast } from 'sonner';
 import { useAIGenerators } from '../../hooks/useAPI';
 import { generateAPI, tracksAPI } from '../../services/api';
 import { LoadingSpinner } from '../UI/Loading';
