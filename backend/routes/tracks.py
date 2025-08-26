@@ -3,8 +3,8 @@ from typing import List, Optional
 from datetime import datetime, timedelta
 import random
 
-from ..models import Track, TrackCreate, LikeRequest, SearchResult, RecentlyPlayed
-from ..server import db
+from models import Track, TrackCreate, LikeRequest, SearchResult, RecentlyPlayed
+from server import db
 
 router = APIRouter(prefix="/tracks", tags=["tracks"])
 

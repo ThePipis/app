@@ -3,8 +3,8 @@ from typing import List
 import asyncio
 import random
 
-from ..models import AIGenerator, GenerationRequest, GenerationResponse, Track, TrackCreate
-from ..server import db
+from models import AIGenerator, GenerationRequest, GenerationResponse, Track, TrackCreate
+from server import db
 
 router = APIRouter(prefix="/generate", tags=["generate"])
 
