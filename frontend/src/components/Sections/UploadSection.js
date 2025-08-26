@@ -91,10 +91,7 @@ const UploadSection = () => {
           setUploadedFiles(prev => [...prev, completedFile]);
           setCurrentUpload(null);
           
-          toast({
-            title: "¡Subida completada!",
-            description: `${fileObj.name} se subió correctamente`,
-          });
+          toast.success(`${fileObj.name} se subió correctamente`);
           
           return completedFile;
         }
