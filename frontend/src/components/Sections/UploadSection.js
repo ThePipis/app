@@ -106,44 +106,52 @@ const UploadSection = () => {
     handleFiles(files);
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     
     if (uploadedFiles.length === 0) {
-      toast({
-        title: "Error",
-        description: "Por favor, sube al menos un archivo de audio",
-        variant: "destructive"
-      });
+      toast.error('Por favor, sube al menos un archivo de audio');
       return;
     }
 
     if (!trackInfo.title.trim()) {
-      toast({
-        title: "Error",
-        description: "Por favor, ingresa un título para la pista",
-        variant: "destructive"
-      });
+      toast.error('Por favor, ingresa un título para la pista');
       return;
     }
 
-    // Simulate saving
-    toast({
-      title: "¡Guardado exitoso!",
-      description: "Tu música AI ha sido agregada a la biblioteca",
-    });
+    try {
+      // Create track in backend
+      const trackData = {
+        title: trackInfo.title.trim(),
+        artist: trackInfo.artist.trim() || 'Artista Desconocido',
+        album: trackInfo.album.trim() || 'Álbum Desconocido',
+        genre: trackInfo.genre.trim() || 'AI Generated',
+        generatedBy: trackInfo.aiModel.trim() || 'Usuario',
+        prompt: trackInfo.prompt.trim(),
+        isGenerated: !!trackInfo.prompt.trim(),
+        duration: '0:00' // Will be updated when audio is processed
+      };
 
-    // Reset form
-    setTrackInfo({
-      title: '',
-      artist: '',
-      album: '',
-      genre: '',
-      description: '',
-      aiModel: '',
-      prompt: ''
-    });
-    setUploadedFiles([]);
+      await tracksAPI.create(trackData, 'default-user');
+
+      toast.success('¡Tu música AI ha sido publicada exitosamente!');
+
+      // Reset form
+      setTrackInfo({
+        title: '',
+        artist: '',
+        album: '',
+        genre: '',
+        description: '',
+        aiModel: '',
+        prompt: ''
+      });
+      setUploadedFiles([]);
+
+    } catch (error) {
+      console.error('Error creating track:', error);
+      toast.error('Error al publicar la música');
+    }
   };
 
   const removeUploadedFile = (fileId) => {
