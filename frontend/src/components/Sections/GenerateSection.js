@@ -18,49 +18,107 @@ const GenerateSection = () => {
   const [duration, setDuration] = useState('180');
   const [isGenerating, setIsGenerating] = useState(false);
   const [generatedTrack, setGeneratedTrack] = useState(null);
-  const { toast } = useToast();
+  const [generationId, setGenerationId] = useState(null);
+
+  const { 
+    data: generators, 
+    loading: loadingGenerators, 
+    error: errorGenerators 
+  } = useAIGenerators();
 
   const handleGenerate = async () => {
     if (!prompt.trim()) {
-      toast({
-        title: "Error",
-        description: "Por favor, describe la música que quieres generar",
-        variant: "destructive"
-      });
+      toast.error('Por favor, describe la música que quieres generar');
+      return;
+    }
+
+    if (!generators || generators.length === 0) {
+      toast.error('No hay generadores disponibles');
       return;
     }
 
     setIsGenerating(true);
+    setGeneratedTrack(null);
     
-    // Simulate AI generation process
-    setTimeout(() => {
-      const newTrack = {
-        id: Date.now().toString(),
-        title: `AI Generated: ${prompt.slice(0, 30)}...`,
-        artist: 'Tu Creación AI',
-        album: 'Generación Personalizada',
-        duration: `${Math.floor(duration / 60)}:${(duration % 60).toString().padStart(2, '0')}`,
-        coverUrl: 'https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=300&h=300&fit=crop&crop=faces',
-        audioUrl: 'https://www.soundjay.com/misc/sounds/magic-chime-02.mp3',
-        genre: genre || 'AI Generated',
-        generatedBy: mockAIGenerators.find(g => g.id === selectedGenerator)?.name,
-        createdAt: new Date().toISOString().split('T')[0],
-        likes: 0,
-        isLiked: false,
-        prompt: prompt
+    try {
+      const generationRequest = {
+        prompt: prompt.trim(),
+        generatorId: selectedGenerator,
+        genre: genre || undefined,
+        duration: parseInt(duration)
       };
-      
-      setGeneratedTrack(newTrack);
+
+      const generation = await generateAPI.createRequest(generationRequest, 'default-user');
+      setGenerationId(generation.id);
+
+      toast.success('Generación iniciada! Esto puede tomar unos momentos...');
+
+      // Poll for completion
+      const pollInterval = setInterval(async () => {
+        try {
+          const status = await generateAPI.getStatus(generation.id);
+          
+          if (status.status === 'completed' && status.trackId) {
+            // Get the generated track
+            const track = await tracksAPI.getById(status.trackId);
+            setGeneratedTrack(track);
+            setIsGenerating(false);
+            clearInterval(pollInterval);
+            
+            toast.success('¡Música generada exitosamente!');
+          } else if (status.status === 'failed') {
+            setIsGenerating(false);
+            clearInterval(pollInterval);
+            toast.error('Error al generar la música. Inténtalo de nuevo.');
+          }
+        } catch (error) {
+          console.error('Error polling generation status:', error);
+        }
+      }, 2000);
+
+      // Stop polling after 30 seconds max
+      setTimeout(() => {
+        clearInterval(pollInterval);
+        if (isGenerating) {
+          setIsGenerating(false);
+          toast.error('La generación está tomando más tiempo del esperado');
+        }
+      }, 30000);
+
+    } catch (error) {
       setIsGenerating(false);
-      
-      toast({
-        title: "¡Música generada!",
-        description: "Tu nueva pista AI está lista para reproducir",
-      });
-    }, 3000);
+      console.error('Error generating music:', error);
+      toast.error('Error al iniciar la generación de música');
+    }
   };
 
-  const currentGenerator = mockAIGenerators.find(g => g.id === selectedGenerator);
+  const currentGenerator = generators?.find(g => g.id === selectedGenerator) || generators?.[0];
+
+  if (loadingGenerators) {
+    return (
+      <div className="space-y-8 pb-24">
+        <div className="mb-8">
+          <h1 className="text-white text-3xl font-bold mb-4">Generar Música con IA</h1>
+          <p className="text-gray-400">Crea música única usando inteligencia artificial avanzada</p>
+        </div>
+        <div className="flex justify-center py-12">
+          <LoadingSpinner size="xl" className="text-green-500" />
+        </div>
+      </div>
+    );
+  }
+
+  if (errorGenerators) {
+    return (
+      <div className="space-y-8 pb-24">
+        <div className="mb-8">
+          <h1 className="text-white text-3xl font-bold mb-4">Generar Música con IA</h1>
+          <p className="text-gray-400">Crea música única usando inteligencia artificial avanzada</p>
+        </div>
+        <ErrorMessage error={errorGenerators} />
+      </div>
+    );
+  }
 
   return (
     <div className="space-y-8 pb-24">
