@@ -1,94 +1,115 @@
 {
-  "total": 12,
-  "passed": 0,
-  "failed": 12,
-  "success_rate": 0.0,
+  "total": 17,
+  "passed": 14,
+  "failed": 3,
+  "success_rate": 82.35294117647058,
   "failed_tests": [
-    "GET /api/ - Basic API Status",
-    "GET /api/tracks - Get all tracks",
-    "GET /api/tracks/featured - Get featured tracks",
-    "GET /api/tracks/recent - Get recent tracks",
-    "GET /api/tracks/search/?q=AI - Search tracks",
-    "GET /api/genres - Get all genres",
-    "GET /api/playlists - Get user playlists",
     "POST /api/playlists - Create new playlist",
-    "GET /api/generate/generators - Get AI generators",
-    "GET /api/tracks/invalid-id - Invalid track ID handling",
-    "GET /api/tracks/search/?q= - Empty search query validation",
+    "POST /api/generate - Create generation request",
     "POST /api/playlists - Invalid playlist data validation"
   ],
   "all_results": [
     {
       "test": "GET /api/ - Basic API Status",
-      "success": false,
-      "details": "Status: 500, Response: {'error': \"502, message='Attempt to decode JSON with unexpected mimetype: ', url='https://ai-spotify-19.preview.emergentagent.com/api/'\"}",
-      "timestamp": "2025-08-26T12:07:49.982165"
+      "success": true,
+      "details": "API running: AI Spotify Clone API",
+      "timestamp": "2025-08-26T12:11:22.031938"
     },
     {
       "test": "GET /api/tracks - Get all tracks",
-      "success": false,
-      "details": "Status: 500, Response: {'error': \"502, message='Attempt to decode JSON with unexpected mimetype: ', url='https://ai-spotify-19.preview.emergentagent.com/api/tracks'\"}",
-      "timestamp": "2025-08-26T12:07:49.989131"
+      "success": true,
+      "details": "Retrieved 5 tracks",
+      "timestamp": "2025-08-26T12:11:22.071568"
     },
     {
       "test": "GET /api/tracks/featured - Get featured tracks",
-      "success": false,
-      "details": "Status: 500, Response: {'error': \"502, message='Attempt to decode JSON with unexpected mimetype: ', url='https://ai-spotify-19.preview.emergentagent.com/api/tracks/featured'\"}",
-      "timestamp": "2025-08-26T12:07:49.996100"
+      "success": true,
+      "details": "Retrieved 5 featured tracks",
+      "timestamp": "2025-08-26T12:11:22.080267"
     },
     {
       "test": "GET /api/tracks/recent - Get recent tracks",
-      "success": false,
-      "details": "Status: 500, Response: {'error': \"502, message='Attempt to decode JSON with unexpected mimetype: ', url='https://ai-spotify-19.preview.emergentagent.com/api/tracks/recent'\"}",
-      "timestamp": "2025-08-26T12:07:50.004471"
+      "success": true,
+      "details": "Retrieved 0 recent tracks",
+      "timestamp": "2025-08-26T12:11:22.090288"
+    },
+    {
+      "test": "POST /api/tracks/1/like - Toggle like",
+      "success": true,
+      "details": "Like toggled successfully",
+      "timestamp": "2025-08-26T12:11:22.142404"
+    },
+    {
+      "test": "POST /api/tracks/1/play - Record play",
+      "success": true,
+      "details": "Play recorded successfully",
+      "timestamp": "2025-08-26T12:11:22.179428"
     },
     {
       "test": "GET /api/tracks/search/?q=AI - Search tracks",
-      "success": false,
-      "details": "Status: 500, Response: {'error': \"502, message='Attempt to decode JSON with unexpected mimetype: ', url='https://ai-spotify-19.preview.emergentagent.com/api/tracks/search/?q=AI'\"}",
-      "timestamp": "2025-08-26T12:07:50.009693"
+      "success": true,
+      "details": "Found 5 tracks matching 'AI'",
+      "timestamp": "2025-08-26T12:11:22.188730"
     },
     {
       "test": "GET /api/genres - Get all genres",
-      "success": false,
-      "details": "Status: 500, Response: {'error': \"502, message='Attempt to decode JSON with unexpected mimetype: ', url='https://ai-spotify-19.preview.emergentagent.com/api/genres'\"}",
-      "timestamp": "2025-08-26T12:07:50.015558"
+      "success": true,
+      "details": "Retrieved 6 genres",
+      "timestamp": "2025-08-26T12:11:22.213896"
+    },
+    {
+      "test": "GET /api/genres/1/tracks - Get tracks by genre",
+      "success": true,
+      "details": "Retrieved 1 tracks for genre",
+      "timestamp": "2025-08-26T12:11:22.263673"
     },
     {
       "test": "GET /api/playlists - Get user playlists",
-      "success": false,
-      "details": "Status: 500, Response: {'error': \"502, message='Attempt to decode JSON with unexpected mimetype: ', url='https://ai-spotify-19.preview.emergentagent.com/api/playlists'\"}",
-      "timestamp": "2025-08-26T12:07:50.020785"
+      "success": true,
+      "details": "Retrieved 2 playlists",
+      "timestamp": "2025-08-26T12:11:22.321716"
     },
     {
       "test": "POST /api/playlists - Create new playlist",
       "success": false,
-      "details": "Status: 500, Response: {'error': \"502, message='Attempt to decode JSON with unexpected mimetype: ', url='https://ai-spotify-19.preview.emergentagent.com/api/playlists'\"}",
-      "timestamp": "2025-08-26T12:07:50.027037"
+      "details": "Status: 200, Response: [{'name': 'Mi M\u00fasica AI Favorita', 'description': 'Las mejores canciones generadas por IA', 'coverUrl': 'https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=300&h=300&fit=crop&crop=faces', 'isPublic': True, 'id': '1', 'tracks': ['1', '2', '4'], 'owner': 'default-user', 'createdAt': '2024-01-10T00:00:00Z', 'updatedAt': '2024-01-15T00:00:00Z'}, {'name': 'Ambient AI Collection', 'description': 'M\u00fasica relajante creada por inteligencia artificial', 'coverUrl': 'https://images.unsplash.com/photo-1571974599782-87624638275c?w=300&h=300&fit=crop&crop=faces', 'isPublic': True, 'id': '2', 'tracks': ['1', '5'], 'owner': 'default-user', 'createdAt': '2024-01-08T00:00:00Z', 'updatedAt': '2024-01-08T00:00:00Z'}]",
+      "timestamp": "2025-08-26T12:11:22.340852"
+    },
+    {
+      "test": "GET /api/playlists/1/tracks - Get playlist tracks",
+      "success": true,
+      "details": "Retrieved 3 tracks from playlist",
+      "timestamp": "2025-08-26T12:11:22.350142"
     },
     {
       "test": "GET /api/generate/generators - Get AI generators",
+      "success": true,
+      "details": "Retrieved 3 AI generators",
+      "timestamp": "2025-08-26T12:11:22.359020"
+    },
+    {
+      "test": "POST /api/generate - Create generation request",
       "success": false,
-      "details": "Status: 500, Response: {'error': \"502, message='Attempt to decode JSON with unexpected mimetype: ', url='https://ai-spotify-19.preview.emergentagent.com/api/generate/generators'\"}",
-      "timestamp": "2025-08-26T12:07:50.031855"
+      "details": "Status: 405, Response: {'detail': 'Method Not Allowed'}",
+      "timestamp": "2025-08-26T12:11:22.415561"
     },
     {
       "test": "GET /api/tracks/invalid-id - Invalid track ID handling",
-      "success": false,
-      "details": "Expected 404, got 500",
-      "timestamp": "2025-08-26T12:07:50.037306"
+      "success": true,
+      "details": "Correctly returned 404 for invalid track ID",
+      "timestamp": "2025-08-26T12:11:22.424012"
     },
     {
       "test": "GET /api/tracks/search/?q= - Empty search query validation",
-      "success": false,
-      "details": "Expected validation error, got 500",
-      "timestamp": "2025-08-26T12:07:50.042510"
+      "success": true,
+      "details": "Correctly rejected empty search query",
+      "timestamp": "2025-08-26T12:11:22.472652"
     },
     {
       "test": "POST /api/playlists - Invalid playlist data validation",
       "success": false,
-      "details": "Expected validation error, got 500",
-      "timestamp": "2025-08-26T12:07:50.047092"
+      "details": "Expected validation error, got 200",
+      "timestamp": "2025-08-26T12:11:22.491345"
     }
   ]
 }
