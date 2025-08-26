@@ -11,7 +11,7 @@ import uuid
 from datetime import datetime
 
 # Import route modules
-from .routes import tracks, genres, playlists, generate
+from routes import tracks, genres, playlists, generate
 
 ROOT_DIR = Path(__file__).parent
 load_dotenv(ROOT_DIR / '.env')
