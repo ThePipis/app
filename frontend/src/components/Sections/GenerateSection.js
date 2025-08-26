@@ -283,7 +283,7 @@ const GenerateSection = () => {
 
       {/* AI Models Info */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-        {mockAIGenerators.map((generator) => (
+        {generators?.map((generator) => (
           <Card
             key={generator.id}
             className={`bg-gray-900 border cursor-pointer transition-all ${
@@ -300,7 +300,7 @@ const GenerateSection = () => {
               <p className="text-gray-400 text-sm mb-3">{generator.description}</p>
               <div className="space-y-2 text-xs text-gray-500">
                 <p>Duración máxima: {Math.floor(generator.maxDuration / 60)}m {generator.maxDuration % 60}s</p>
-                <p>Géneros: {generator.genres.join(', ')}</p>
+                <p>Géneros: {generator.supportedGenres.join(', ')}</p>
               </div>
             </CardContent>
           </Card>
