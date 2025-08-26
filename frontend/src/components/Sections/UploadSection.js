@@ -46,21 +46,13 @@ const UploadSection = () => {
     const audioFiles = files.filter(file => file.type.startsWith('audio/'));
     
     if (audioFiles.length === 0) {
-      toast({
-        title: "Error",
-        description: "Por favor, selecciona archivos de audio válidos",
-        variant: "destructive"
-      });
+      toast.error('Por favor, selecciona archivos de audio válidos');
       return;
     }
 
     audioFiles.forEach(file => {
       if (file.size > 50 * 1024 * 1024) { // 50MB limit
-        toast({
-          title: "Error",
-          description: `El archivo ${file.name} es demasiado grande (máx. 50MB)`,
-          variant: "destructive"
-        });
+        toast.error(`El archivo ${file.name} es demasiado grande (máx. 50MB)`);
         return;
       }
 
