@@ -12,7 +12,6 @@ const UploadSection = () => {
   const [uploadedFiles, setUploadedFiles] = useState([]);
   const [currentUpload, setCurrentUpload] = useState(null);
   const fileInputRef = useRef(null);
-  const { toast } = useToast();
 
   const [trackInfo, setTrackInfo] = useState({
     title: '',
