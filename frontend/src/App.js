@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import "./App.css";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import Sidebar from "./components/Layout/Sidebar";
@@ -7,8 +7,9 @@ import MusicPlayer from "./components/Music/MusicPlayer";
 import HomeSection from "./components/Sections/HomeSection";
 import GenerateSection from "./components/Sections/GenerateSection";
 import UploadSection from "./components/Sections/UploadSection";
-import { mockAITracks } from "./data/mockData";
 import { Toaster } from "./components/ui/sonner";
+import { toast } from "./components/ui/sonner";
+import { tracksAPI } from "./services/api";
 
 const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
 const API = `${BACKEND_URL}/api`;
@@ -18,7 +19,8 @@ function App() {
   const [currentTrack, setCurrentTrack] = useState(null);
   const [isPlaying, setIsPlaying] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
-  const [tracks, setTracks] = useState(mockAITracks);
+  const [tracks, setTracks] = useState([]);
+  const [loadingTracks, setLoadingTracks] = useState(true);
 
   const handleSectionChange = (section) => {
     setActiveSection(section);
