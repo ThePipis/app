@@ -22,16 +22,41 @@ function App() {
   const [tracks, setTracks] = useState([]);
   const [loadingTracks, setLoadingTracks] = useState(true);
 
+  // Load tracks on mount
+  useEffect(() => {
+    const loadTracks = async () => {
+      try {
+        setLoadingTracks(true);
+        const allTracks = await tracksAPI.getAll();
+        setTracks(allTracks);
+      } catch (error) {
+        console.error('Error loading tracks:', error);
+        toast.error('Error al cargar las pistas');
+      } finally {
+        setLoadingTracks(false);
+      }
+    };
+    
+    loadTracks();
+  }, []);
+
   const handleSectionChange = (section) => {
     setActiveSection(section);
   };
 
-  const handleTrackPlay = (track) => {
+  const handleTrackPlay = async (track) => {
     if (currentTrack?.id === track.id) {
       setIsPlaying(!isPlaying);
     } else {
       setCurrentTrack(track);
       setIsPlaying(true);
+      
+      // Record play in backend
+      try {
+        await tracksAPI.recordPlay(track.id, 'default-user');
+      } catch (error) {
+        console.error('Error recording play:', error);
+      }
     }
   };
 
@@ -40,31 +65,41 @@ function App() {
   };
 
   const handleNext = () => {
-    if (currentTrack) {
+    if (currentTrack && tracks.length > 0) {
       const currentIndex = tracks.findIndex(track => track.id === currentTrack.id);
       const nextIndex = (currentIndex + 1) % tracks.length;
-      setCurrentTrack(tracks[nextIndex]);
-      setIsPlaying(true);
+      handleTrackPlay(tracks[nextIndex]);
     }
   };
 
   const handlePrevious = () => {
-    if (currentTrack) {
+    if (currentTrack && tracks.length > 0) {
       const currentIndex = tracks.findIndex(track => track.id === currentTrack.id);
       const prevIndex = currentIndex === 0 ? tracks.length - 1 : currentIndex - 1;
-      setCurrentTrack(tracks[prevIndex]);
-      setIsPlaying(true);
+      handleTrackPlay(tracks[prevIndex]);
     }
   };
 
-  const handleToggleLike = (trackId) => {
-    setTracks(prevTracks =>
-      prevTracks.map(track =>
-        track.id === trackId
-          ? { ...track, isLiked: !track.isLiked, likes: track.isLiked ? track.likes - 1 : track.likes + 1 }
-          : track
-      )
-    );
+  const handleToggleLike = async (trackId) => {
+    try {
+      const updatedTrack = await tracksAPI.toggleLike(trackId, 'default-user');
+      
+      // Update tracks state
+      setTracks(prevTracks =>
+        prevTracks.map(track =>
+          track.id === trackId ? updatedTrack : track
+        )
+      );
+      
+      // Update current track if it's the same
+      if (currentTrack?.id === trackId) {
+        setCurrentTrack(updatedTrack);
+      }
+      
+    } catch (error) {
+      console.error('Error toggling like:', error);
+      toast.error('Error al actualizar el like');
+    }
   };
 
   const renderActiveSection = () => {
